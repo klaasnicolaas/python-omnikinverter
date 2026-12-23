@@ -22,8 +22,8 @@ classifiers = [
 ]
 
 dependencies = [
-  "aiohttp>=3.0.0",
-  "yarl>=1.6.0",
+  "aiohttp>=3.10.5",
+  "yarl>=1.9.3",
 ]
 
 [project.urls]
