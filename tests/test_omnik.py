@@ -68,7 +68,7 @@ async def test_internal_session_close_while_in_progress(
     """Test internal session is closed/cleaned up when closed during request."""
 
     # Delay response so connection can be closed during request
-    async def response_handler(_: ClientResponse) -> Response:
+    async def response_handler(_: BaseRequest) -> Response:
         await asyncio.sleep(0.2)
         return aresponses.Response(
             status=200,
@@ -172,7 +172,7 @@ async def test_timeout(aresponses: ResponsesMockServer) -> None:
     """Test request timeout from Omnik Inverter."""
 
     # Faking a timeout by sleeping
-    async def response_handler(_: ClientResponse) -> Response:
+    async def response_handler(_: BaseRequest) -> Response:
         await asyncio.sleep(0.2)
         return aresponses.Response(
             body="Goodmorning!",
