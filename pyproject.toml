@@ -6,7 +6,7 @@ authors = [{ name="Klaas Schoute", email="hello@student-techlife.com"}]
 maintainers = [{name="Klaas Schoute", email="hello@student-techlife.com"}]
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 readme = "README.md"
 keywords = ["omnik", "inverter", "power", "energy", "async", "client"]
 classifiers = [
@@ -14,16 +14,16 @@ classifiers = [
   "Framework :: AsyncIO",
   "Intended Audience :: Developers",
   "Natural Language :: English",
-  "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Programming Language :: Python :: 3",
   "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 
 dependencies = [
-  "aiohttp>=3.0.0",
-  "yarl>=1.6.0",
+  "aiohttp>=3.10.5",
+  "yarl>=1.9.3",
 ]
 
 [project.urls]
@@ -35,20 +35,20 @@ documentation = "https://github.com/klaasnicolaas/python-omnikinverter"
 
 [dependency-groups]
 dev = [
-  "aresponses==3.0.0",
+  "aresponses==3.1.0",
   "codespell==2.4.3",
   "covdefaults==2.3.0",
-  "coverage[toml]==7.17.3",
+  "coverage[toml]==7.18.0",
   "pre-commit-hooks==6.0.0",
-  "prek==0.5.10",
+  "prek==0.6.2",
   "pytest==9.2.0",
-  "pytest-asyncio==1.4.1.post1",
+  "pytest-asyncio==1.5.0",
   "pytest-cov==7.1.0",
-  "ruff==0.17.5",
-  "syrupy==6.1.1",
-  "ty==0.0.101",
+  "ruff==0.17.8",
+  "syrupy==7.0.4",
+  "ty==1.5.0",
   "yamllint==1.38.0",
-  "zizmor==1.32.0",
+  "zizmor==1.33.1",
 ]
 
 [tool.coverage.run]
@@ -60,14 +60,14 @@ fail_under = 90
 show_missing = true
 
 [tool.ty.environment]
-python-version = "3.12"
+python-version = "3.13"
 
 [tool.pytest.ini_options]
 addopts = "--cov"
 asyncio_mode = "auto"
 
 [tool.ruff]
-target-version = "py312"
+target-version = "py313"
 lint.extend-ignore = ["CPY001"] # Project files do not use copyright headers
 lint.select = ["ALL"]
 lint.ignore = [
@@ -94,4 +94,4 @@ max-complexity = 25
 
 [build-system]
 build-backend = "uv_build"
-requires = ["uv_build>=0.13,<0.14"]
+requires = ["uv_build>=0.14,<0.15"]
